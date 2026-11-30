@@ -1070,3 +1070,14 @@ body.nav-open{overflow:hidden}
 .post-nav a:hover{background:var(--red,#9F1515);color:var(--white,#fff)}
 .post-nav .nav-prev{margin-left:auto;text-align:right}
 .post-nav .is-disabled{border-color:var(--line,#E1E4E9);color:var(--muted,#5B6470)}
+
+/* Desktop quote button in the nav.
+   .nav-cta is hidden at >=1000px, so the desktop nav had only a plain Contact
+   text link and no quote call to action. The Contact item is now this button;
+   it is hidden on mobile, where .nav-cta already provides one. */
+.nav-quote{display:none}
+@media(min-width:1000px){
+  .nav-quote{display:list-item;border-bottom:0;margin-left:.5rem}
+  .nav-list>li.nav-quote>a{display:inline-flex;padding:.62em 1.2em;font-size:.95rem;color:#fff}
+  .nav-list>li.nav-quote>a:hover{color:#fff}
+}
