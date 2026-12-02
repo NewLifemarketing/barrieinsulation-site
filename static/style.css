@@ -687,7 +687,7 @@ body.nav-open{overflow:hidden}
 .f-bottom{border-top:1px solid rgba(255,255,255,.12);padding-block:1.3rem;font-size:.88rem}
 .f-bottom-inner{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center}
 .f-bottom p{margin:0;color:#8FA2B0}
-.f-legal a{color:#B9C8D4}
+.f-legal a,.f-credit a{color:#B9C8D4}
 
 /* --------------------------------------------------------- mobile bar --- */
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:97;display:grid;grid-template-columns:1fr 1fr;
