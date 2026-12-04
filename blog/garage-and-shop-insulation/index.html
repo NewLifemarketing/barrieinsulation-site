@@ -18,6 +18,26 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1905949414335466');
 fbq('track', 'PageView');
+/* Lead = GoHighLevel quote form success (sent from this page so the ad click is credited).
+   Contact = tap on a phone number. */
+(function () {
+  if (window.__biMetaEvents) return; window.__biMetaEvents = true;
+  var lastLead = 0;
+  window.addEventListener('message', function (e) {
+    if (!/leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com/i.test(e.origin || '')) return;
+    var d = e.data;
+    if (Object.prototype.toString.call(d) !== '[object Array]') return;
+    var p = d[2];
+    if (typeof p === 'string' && p.indexOf('email') !== -1 && p.indexOf('customer_id') !== -1 && (p.indexOf('full_name') !== -1 || p.indexOf('first_name') !== -1)) {
+      var now = Date.now(); if (now - lastLead < 5000) return; lastLead = now;
+      fbq('track', 'Lead');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (a) fbq('track', 'Contact');
+  }, true);
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1905949414335466&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel -->
